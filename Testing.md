@@ -2,34 +2,33 @@
 
 ## Execution Instructions
 
-- To automatically execute all unit tests for each microservice individually, use the command `./run_tests.sh '*'`.
-- To test a specific microservice, use `./run_tests.sh {microservice_name}`.
+- To execute all unit tests for each microservice individually, use the command `./run_tests.sh '*'`.
+- To test a specific microservice, input `./run_tests.sh {microservice_name}`.
 
 ## Test Script Execution
 
-This script initiates the execution of all `test.sh` scripts found within each microservice listed in `./support/testable_microservice.conf`. Each `test.sh` script generates a report automatically, which is then saved to `/reports/coverage_{microservice_name}.xml`.
+This script triggers the execution of `test.sh` scripts located within each microservice specified in `./support/testable_microservice.conf`. Each `test.sh` script produces a report that is automatically saved as `/reports/coverage_{microservice_name}.xml`.
 
 # Manual Testing
 
-## Testing Individual Microservices:
+## Testing Individual Microservices
 
-- Each microservice is equipped with its own `test.sh` script, which is designed to conduct tests specific to the microservice and generate a report.
-- The script accepts one optional flag (`--with-coverage`) and requires the path to the reports directory.
-- Running the script without any flags conducts a basic test.
-- When run with the `--with-coverage` flag, it generates a coverage report.
+- Each microservice contains a `test.sh` script tailored to perform tests specific to that microservice and generate a corresponding report.
+- The script accepts an optional `--with-coverage` flag and requires the path to the reports directory to generate a coverage report.
+- Executing the script without flags performs a basic test.
 
-## Testing the Entire Application:
+## Testing the Entire Application
 
-- The entire application can be tested by simply running `./run_tests.sh`.
-- To exclusively run unit tests, use `./run_tests.sh --unit-tests '*'` for all microservices, or `./run_tests.sh --unit-tests {microservice_name}` to test a specific microservice.
-- Adding the `--with-coverage` flag generates a coverage report, automatically saved in `./reports`.
-- To run only integration tests, use `./run_tests.sh --integration-tests`.
+- The entire application can be tested using the command `./run_tests.sh`.
+- To focus exclusively on unit tests, utilize `./run_tests.sh --unit-tests '*'` to test all microservices or `./run_tests.sh --unit-tests {microservice_name}` for a specific microservice.
+- The `--with-coverage` flag allows for coverage report generation, which is automatically stored in `./reports`.
+- For running only e2e tests, execute `./run_tests.sh --e2e-tests`.
 
-## Important Information:
+## Important Information
 
-- The list of testable microservices is maintained in `/support/testable_services.conf`. These are executed and matched against the selected tests.
+- The list of testable microservices is detailed in `/support/testable_services.conf`, and tests are executed based on this configuration.
 
-# Continuous Integration (CI):
+# Continuous Integration (CI)
 
-- To support CI, we automate testing using `./run_tests.sh` and subsequently upload the results to codecov.
-- Each microservice's results are uploaded separately using a specific flag for the given microservice.
+- Our CI process includes automated testing using `./run_tests.sh`, followed by uploading the results to Codecov.
+- Results from each microservice are uploaded individually, identified by a specific flag corresponding to that microservice.
