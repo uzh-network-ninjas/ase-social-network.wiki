@@ -1,13 +1,13 @@
-Our System is developed using microservices architecture
-our current setup has follwoing "ms-authenticate", "ms-user", "ms-review", "ms-frontend"
+# Microservices Architecture Overview
 
-All of these are in development setup served via an API gateway which reroutes the requests to a given microservice mased on route matching.
-Kong at the same time allows integration of an JWT-based signature and therefore allows much easier and more secure access to separate microservices. 
-In real life setup this application should be most probably hosted by a kubernetes cluster, because of the easier administration as well as error handling and fault scenarios. Kong can still act as an API gateway on the ingress level or can be replaced by any API gateway suitable for the given service provider and usage scenario
+Our system is developed using a microservices architecture, with our current setup including the following microservices: "ms-authenticate", "ms-user", "ms-review", and "ms-frontend". These services are routed through an API gateway in our development environment, which directs requests to the appropriate microservice based on route matching.
 
-# Why we have decided for an API gateway
-- API gateway allows easier and scalable integration of multiple microservices with one single entrypoint
-- Like that the frontend application or even applications can communicate via single point which can handle all authentification, logging, secruity and similar
-- We decided for Kong, as currently one of the OSS applications for API gateways
-- We decided against leveraging API gateway from AWS (respectively from Localstack), because of their unclear pro vs free features and decided to go with a full opensource solution, this would be applicable to any cloud provider and theoretically an kubenretes integration. 
- - Being less dependent on a cloud provider fights against vendor lockin and easier change, if our application will be hosted via kubenteres cluster,it can handle the whole architecture provisioning on a cloud and thus allows very simple exchange of the provider
+Kong, our chosen API gateway, supports JWT-based authentication, enhancing the security and accessibility of the microservices. In a production environment, this architecture would ideally be hosted on a Kubernetes cluster to benefit from easier administration, improved error handling, and robust fault tolerance. While Kong is effective as an API gateway at the ingress level, it can also be replaced by any suitable API gateway depending on the service provider and usage scenario.
+
+# Rationale for Choosing an API Gateway
+
+- An API gateway simplifies the integration of multiple microservices by providing a single entry point. This makes the system easier to scale and manage.
+- It allows the frontend application—or any application—to communicate through a single point that manages authentication, logging, security, and other critical functions.
+- We chose Kong because it is a leading open-source solution for API gateways, known for its robustness and flexibility.
+- We opted not to use the API gateway solutions offered by AWS (or those mimicked by Localstack) due to their ambiguous distinctions between free and paid features. Instead, we selected a fully open-source solution that is compatible with any cloud provider and is well-suited for Kubernetes integration.
+- This approach minimizes our dependency on any single cloud provider, mitigating vendor lock-in and facilitating easier transitions if we decide to change providers. If hosted on a Kubernetes cluster, our application can manage its entire architecture provisioning in the cloud, thereby simplifying the process of switching providers.
