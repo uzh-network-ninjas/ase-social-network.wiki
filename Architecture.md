@@ -10,4 +10,4 @@ In real life setup this application should be most probably hosted by a kubernet
 - Like that the frontend application or even applications can communicate via single point which can handle all authentification, logging, secruity and similar
 - We decided for Kong, as currently one of the OSS applications for API gateways
 - We decided against leveraging API gateway from AWS (respectively from Localstack), because of their unclear pro vs free features and decided to go with a full opensource solution, this would be applicable to any cloud provider and theoretically an kubenretes integration. 
- - Being less dependent on a cloud provider enables smaller vendor locing and easier change, if our application will be hosted via kbenteres kubenretes can handle the whole architecture provisioning on a cloud and thus allows very simple exchange of the provider
+ - Being less dependent on a cloud provider fights against vendor lockin and easier change, if our application will be hosted via kubenteres cluster,it can handle the whole architecture provisioning on a cloud and thus allows very simple exchange of the provider
