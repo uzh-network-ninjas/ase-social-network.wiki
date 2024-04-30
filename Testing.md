@@ -28,6 +28,15 @@ This script triggers the execution of `test.sh` scripts located within each micr
 
 - The list of testable microservices is detailed in `/support/testable_services.conf`, and tests are executed based on this configuration.
 
+# Developing tests
+
+## for Frontend
+- setup test infrastructure `./init.sh test -b` (to ensure that all new dependencies are fetched)
+- switch to `/support/testing/e2etesting` 
+- install node dependencies `npm install`
+- setup cypress `npm run cypress:open` and test
+- !important information - `./init.sh test` already partially seeds the database with some data, which are further available for testing
+
 # Continuous Integration (CI)
 
 - Our CI process includes automated testing using `./run_tests.sh`, followed by uploading the results to Codecov.
