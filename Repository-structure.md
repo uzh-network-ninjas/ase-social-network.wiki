@@ -1,22 +1,24 @@
-# Application Structure Overview
+# 🏗️ Application Structure Overview
 
-Our application architecture is structured as follows:
-- Each folder prefixed with `ms` represents a microservice that is deployed.
-- The `support` folder contains auxiliary data and scripts that are not essential for the application's operation but assist in provisioning the architecture and launching testing processes.
+Our application's architecture is meticulously organized to support development, testing, and deployment efficiently:
 
-## Microservices Folder Structure
-- Each microservice folder contains three Dockerfiles: `.dev`, `.build`, and `.test`, each tailored for different stages of the development process:
-  - `.dev` Dockerfile: Configured for the development phase, including necessary structures like hot reloading and development dependencies.
-  - `.test` Dockerfile: Outlines the testing architecture, which is often similar to `.build` but may include specific differences, especially for languages that require separate environments for testing dependencies, like npm with dev-only dependencies.
-  - `.build` Dockerfile: Designed for the final production build, typically excluding hot reloading and development dependencies.
+## 📦 Microservices Structure
+- **Microservice Prefix:** Each folder beginning with `ms` is a deployed microservice.
+- **Dockerfiles:**
+  - **`.dev` Dockerfile:** Configured for development, includes hot reloading and necessary development dependencies.
+  - **`.test` Dockerfile:** Tailored for testing; similar to `.build` but includes specific setups for test dependencies.
+  - **`.build` Dockerfile:** Prepared for production builds, it strips out non-essential features like hot reloading.
 
-- Additionally, each microservice folder includes a `test.sh` script which accepts a `--with-coverage` flag to generate a coverage report. This script is crucial as it ensures proper testing across microservices that may be written in different programming languages.
+- **Testing Script:** Each microservice includes a `test.sh` script that accepts a `--with-coverage` flag for generating detailed testing coverage across different programming environments.
 
-## Support Folder
-- The Support folder contains the following subfolders: `testing`, `kong`, `localstack`, and various helper scripts.
-  - **Testing**: Houses all testing-related details. The `e2etesting` subfolder contains the entire Cypress repository for end-to-end testing of our application.
-  - **Kong**: Includes a Kong configuration YAML file used in our DB-less Kong setup. This file does not support `.env` variables; therefore, a custom entry point is required to replace values in the template accordingly.
-  - **LocalStack**: Functions as a local AWS environment, utilizing LocalStack for S3 storage. This includes scripts for provisioning and configuring buckets as needed.
+## 🛠️ Support Folder
+- **Subfolders:**
+  - **Testing:** Contains all testing scripts and frameworks, including the `e2etesting` subfolder, which is the root for the Cypress framework used for end-to-end testing.
+  - **Kong:** Hosts the Kong API gateway configuration files necessary for our DB-less setup, requiring custom scripts to inject environment variables into configurations.
+  - **LocalStack:** Emulates AWS services locally, such as S3 storage, with scripts for setting up and configuring necessary buckets.
+  - **Grafana:** Includes dashboards and configurations for monitoring and visualizing application metrics and logs seamlessly.
 
-## Other scripts in root
-- other scripts and configuration ensure proper run of the development infrastructure
+## 📑 Other Scripts in Root
+- **Utility Scripts:** Additional scripts and configurations are present to ensure the smooth running of the development infrastructure, integrating all components effectively.
+
+This structure provides a robust framework for our microservices-based application, supporting seamless transitions between development phases and ensuring efficient operations across various environments.
