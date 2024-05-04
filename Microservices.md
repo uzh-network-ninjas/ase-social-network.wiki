@@ -10,7 +10,11 @@ The `ms-authenticate` is used for all on-boarding features such as registration,
 The `ms-user` is used for all operations on users in the database such as searching, adding information and follow / unfollow users. The microservice uses the same database as `ms-authenticate` to enable easy access to newly added users and their IDs. It provides the following endpoints:
 - GET `users/{user_id}`: used to get a user by ID
 - GET `users/?username={username}`: used to get a user by username
-- PATCH `users/`: used to update a user's profile (for example with preferences, username, email)
+- PATCH `users/`: used to update the user's profile (for example with preferences, username, email)
+- PATCH `users/image`: used to update the user's profile picture
+- DELETE `users/`: used to delete the user
+- PATCH `users/following/
+- GET `user/{user_id}/following`: used 
 
 # MS Review
 
