@@ -13,8 +13,11 @@ The `ms-user` is used for all operations on users in the database such as search
 - PATCH `users/`: used to update the user's profile (for example with preferences, username, email)
 - PATCH `users/image`: used to update the user's profile picture
 - DELETE `users/`: used to delete the user
-- PATCH `users/following/
-- GET `user/{user_id}/following`: used 
+- PATCH `users/following/{user_id}`: used to follow another user
+- DELETE `users/following/{user_id}`: used to unfollow another user
+- GET `users/{user_id}/following`: used to get a list of users the user is following
+- GET `users/{user_id}/followers`: used to get a list of users who follow the user
+- GET `users/dietary_criteria`: used to get a list of possible preferences and restrictions
 
 # MS Review
 
