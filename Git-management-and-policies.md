@@ -1,9 +1,15 @@
-# Branch Management and Development Strategy
+# 🌱 Branch Management and Development Strategy
 
-Despite our initial plan, we decided against adopting Git Flow as it would introduce additional administrative overhead in managing the application. Instead, we develop features on feature branches and merge them into the main branch following a review. Our robust CI pipeline, focused on testing, helps identify any issues during the pull request process. According to our GitHub policy, at least one person must review the pull request before it can be merged into the main branch.
+Despite considering Git Flow, we opted against its adoption due to the potential increase in administrative overhead. Our current approach involves:
+- **Feature Branch Development:** Developers create features on individual branches.
+- **Main Branch Integration:** After thorough review, features are merged into the main branch.
+- **CI Pipeline Checks:** Our robust CI pipeline identifies any issues during the pull request process.
+- **Review Requirements:** According to our GitHub policy, each pull request requires at least one review before merging.
 
-# Creating Releases
+# 🏷️ Creating Releases
 
-- To create a version, we simply tag a specific commit with a version number to generate a release.
-
-While our main branch currently contains both releases and development commits, this approach was primarily due to the extensive infrastructure setup required during the initial weeks of the repository. For future development, we recommend adopting Git Flow methods to enable more versatile practices.
+Releases are managed efficiently through the following process:
+- **Commit Tagging:** We tag a specific commit on the main branch with a version number, such as `vX.X.X`.
+- **Automated Release:** Post-tagging, our CI/CD pipeline automatically takes over to release Docker images.
+  
+This method integrates directly into our main branch, which currently holds both release and development commits. Initially chosen to handle extensive infrastructure setups, we recommend shifting towards Git Flow for future development to allow more flexible and organized practices.
