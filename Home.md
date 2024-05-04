@@ -5,7 +5,7 @@ Welcome to the comprehensive documentation for our microservices-based applicati
 ## 🌟 Highlights of Our Documentation
 
 - **🛠️ [Setup Instructions](/Developer-Setup):** Learn how to get your development environment ready, including all necessary tools and initial configuration steps.
-- **🏗️ [Application Structure Overview](/Architecture):** Dive deep into the architecture of our application, understanding how each component fits into the broader ecosystem.
+- **🏗️ [Application Structure Overview](#Architecture):** Dive deep into the architecture of our application, understanding how each component fits into the broader ecosystem.
 - **🤖 [Automated Testing Guidelines](/Testing):** Explore how to execute and develop tests using our robust testing framework to ensure high-quality code throughout the development lifecycle.
 - **⚙️ [Continuous Integration (CI) Process](/CI-CD-pipeline):** Understand our CI pipeline, which integrates automated tests and ensures code quality before deployment.
 
