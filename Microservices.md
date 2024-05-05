@@ -67,6 +67,7 @@ User profiles include the following information:
 
 ### Technology Stack
 - **FastAPI**: For high performance and easy API creation.
+- **Boto3**: To handle form-data used for the image upload.
 
 ## MS Review - FastAPI Microservice 🌟
 ### Overview
@@ -98,5 +99,6 @@ When a new review is created a test, the rating and the corresponding place are 
 
 ### Technology Stack
 - **FastAPI**: For high performance and easy API creation.
+- **Boto3**: To handle form-data used for the image upload.
 
 ## MS Frontend
