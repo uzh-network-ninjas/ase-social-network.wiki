@@ -65,6 +65,9 @@ User profiles include the following information:
 - `followers`: List of user IDs that follow the user.
 - All user data can be updated, except the password which is handled by `ms-authenticate`.
 
+### Technology Stack
+- **FastAPI**: For high performance and easy API creation.
+
 ## MS Review - FastAPI Microservice 🌟
 ### Overview
 The `ms-review` microservice manages all review-related functionalities within our application. It handles operations such as creating, updating, and querying reviews, and operates with its own dedicated database to maintain independence and performance.
@@ -92,5 +95,8 @@ When a new review is created a test, the rating and the corresponding place are 
 - `like_count`: The number of likes the review has received.
 - `liked_by`: A list of users who have liked the review.
 - `created_at`: The timestamp when the review was created.
+
+### Technology Stack
+- **FastAPI**: For high performance and easy API creation.
 
 ## MS Frontend
