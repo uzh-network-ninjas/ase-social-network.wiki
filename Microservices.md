@@ -33,38 +33,64 @@ A new user is required to provide a username, an email address and a password up
 - **JWT**: For secure token generation.
 - **Bcrypt**: For password hashing
 
-## MS User
-The `ms-user` is used for all operations on users in the database such as searching, adding information and follow / unfollow users. The microservice uses the same database as `ms-authenticate` to enable easy access to newly added users and their IDs. It provides the following endpoints:
-- GET `users/{user_id}`: used to get a user by ID
-- GET `users/?username={username}`: used to get a user by username
-- PATCH `users/`: used to update the user's profile (for example with preferences, username, email)
-- PATCH `users/image`: used to update the user's profile picture
-- DELETE `users/`: used to delete the user
-- PATCH `users/following/{user_id}`: used to follow another user
-- DELETE `users/following/{user_id}`: used to unfollow another user
-- GET `users/{user_id}/following`: used to get a list of users the user is following
-- GET `users/{user_id}/followers`: used to get a list of users who follow the user
-- GET `users/dietary_criteria`: used to get a list of possible preferences and restrictions
+## MS User - FastAPI Microservice 👥
+### Overview
+The `ms-user` microservice is designed to manage all user-related activities within our application. It facilitates user profile management, including search, update, and social features like following and unfollowing users. This microservice shares its database with `ms-authenticate` to ensure seamless integration and access to user data.
 
-Upon log in the user is able to change their data including username, email, profile picture, preferences and restrictions. The password is changed via `ms-authenticate` to separate responsibility.
+### Key Features
+- **User Profile Management**: Update user information such as preferences, profile pictures, and personal details.
+- **Social Interactions**: Users can follow or unfollow other users, enhancing the social aspect of the application.
+- **Search and Retrieval**: Retrieve user information by ID or username.
 
-## MS Review
-The `ms-review` is used for all operations on reviews in the database such as creating, filtering, feed listing and liking / unliking. The microservice uses its own database. It provides the following endpoints:
-- POST `reviews/`: used to create a review
-- PATCH `reviews/image`: used to add an image to a review
-- GET `reviews/{review_id}`: used to get a review
-- GET `reviews/feed`: used to get all reviews written by users the user is following
-- GET `reviews/users`: used to get all reviews written by the user
-- GET `reviews/locations`: used to get all reviews connected to a certain place
-- PATCH `reviews/{review_id}/likes`: used to like a review
-- DELETE `reviews/{review_id}/likes`: used to unlike a review
+### API Endpoints
+- **GET `/users/{user_id}`**: Retrieve a user by their ID.
+- **GET `/users/`**: Search for a user by username with a query like `?username={username}`.
+- **PATCH `/users/`**: Update the user's profile information.
+- **PATCH `/users/image`**: Update the user's profile picture.
+- **DELETE `/users/`**: Delete a user profile.
+- **PATCH `/users/following/{user_id}`**: Follow another user.
+- **DELETE `/users/following/{user_id}`**: Unfollow a user.
+- **GET `/users/{user_id}/following`**: List the users that a user is following.
+- **GET `/users/{user_id}/followers`**: List the users who follow the user.
+- **GET `/users/dietary_criteria`**: Retrieve a list of potential dietary preferences and restrictions.
 
+### Data Model
+User profiles include the following information:
+- `username`: A unique identifier chosen by the user.
+- `email`: User's email address.
+- `profile_picture`: A link to the user's profile image.
+- `preferences`: User-selected preferences such as dietary needs.
+- `restrictions`: Dietary or other restrictions.
+- `following`: List of user IDs that the user is following.
+- `followers`: List of user IDs that follow the user.
+- All user data can be updated, except the password which is handled by `ms-authenticate`.
+
+## MS Review - FastAPI Microservice 🌟
+### Overview
+The `ms-review` microservice manages all review-related functionalities within our application. It handles operations such as creating, updating, and querying reviews, and operates with its own dedicated database to maintain independence and performance.
+
+### Key Features
+- **Create Reviews**: Users can submit reviews, which include text, ratings, and optionally images.
+- **Review Interactions**: Users can like or unlike reviews.
+- **Query Reviews**: Supports filtering reviews by various criteria, including author and location.
+
+### API Endpoints
+- **POST `/reviews/`**: Create a new review.
+- **PATCH `/reviews/image`**: Add an image to an existing review.
+- **GET `/reviews/{review_id}`**: Retrieve a specific review.
+- **GET `/reviews/feed`**: Fetch all reviews from users the requesting user follows.
+- **GET `/reviews/users`**: Obtain all reviews written by the requesting user.
+- **GET `/reviews/locations`**: Retrieve reviews linked to a specific location.
+- **PATCH `/reviews/{review_id}/likes`**: Like a specific review.
+- **DELETE `/reviews/{review_id}/likes`**: Unlike a review.
+
+### Data Model
 When a new review is created a test, the rating and the corresponding place are required. Additionally, when saving the review in the database the following fields are instantiated:
-- user_id / author
-- username
-- image
-- like_count
-- liked_by
-- created_at
+- `user_id / author`: The ID of the user who wrote the review.
+- `username`: The username of the author.
+- `image`: An optional image added to the review.
+- `like_count`: The number of likes the review has received.
+- `liked_by`: A list of users who have liked the review.
+- `created_at`: The timestamp when the review was created.
 
 ## MS Frontend
