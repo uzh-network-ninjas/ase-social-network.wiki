@@ -103,49 +103,79 @@ When a new review is created a test, the rating and the corresponding place are 
 
 ## MS Frontend 🪟
 ### Overview
-The `ms-frontend` microservice manages providing the frontend in the form of an interactive web application to the user.
+The `ms-frontend` microservice is responsible for delivering the interactive web application to users. It serves as the primary interface for user interaction
 
 ### Mockups
 
-TODO: TEXT
+Below are the mockups that illustrate the user interface design and layout for the web application. These mockups provide just a visual guideline and may not reflect any updates or design changes during implementation.
 
 [Figma Mockups (ReadOnly)](https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Ffile%2FBJTv9iU2xZaV52sXoUd0nH%2FMain%3Ftype%3Ddesign%26mode%3Ddesign%26t%3DGjks0FtqggmtR5mw-1)
 
 #### Icons
-We used HeroIcons as a primary icon source. If a specific icon was not available from HeroIcons we used Material Design Icons. For the flags used in the language selection we used lipis svg country flag collection.
+For a consistent and visually appealing interface, we utilize a combination of icon libraries:
 
-- [HeroIcons](https://heroicons.com/)
-- [Material Design Icons](https://fonts.google.com/icons)
-- [Flag Icons](https://github.com/lipis/flag-icons)
+- [**HeroIcons**](https://heroicons.com/): Primary source for most UI icons.
+- [**Material Design Icons**](https://fonts.google.com/icons): Secondary source used when specific icons are unavailable in HeroIcons. 
+- [**Flag Icons**](https://github.com/lipis/flag-icons): For displaying country flags in language selections, we use SVG icons from the Lipis flag collection.
 
 ### Views
+The application is structured into several key views, each designed to cater to different user interactions and functionalities. 
 
 TODO:
+- **LandingView:**
+- **SignUpView:**
+- **SignInView:**
+- **OnboardingView:**
+- **HomeView:**
+- **ProfileView:**
+- **SearchUserView:**
+- **MapView:**
+- **SettingsView:**
+    - **AccountSettingsView:**
+    - **PreferenceSettingsView:**
+    - **ProfileSettingsView:**
 
 ### Components
+The web application is built using modular components that can be reused across different parts of the application. 
 
 TODO:
 
 ### Primevue
 
-#### Adding new presets
+To enhance our application's UI, we use [primevue](https://primevue.org/) components together with a custom created tailwind preset. This means, that there exists only a preset for components used in our design. If you require any additional presets consult the primevue tailwind preset [documentation](https://tailwind.primevue.org/guides/building-ui-library/) and take a look at already existing presets in our project which can be found under `ms-frontent\src\presets.
 
 ### Technology Stack
 
-- Vue (Vite)
-- Vue Router
-- Pinia
-- Vue i18n
-- GoogleMaps Javascript API
-- Primevue
-- Tailwind
-- EsLint
-- Prettier
-- Axios
-- JwtDecode
+Our application leverages a modern technology stack to ensure high performance, scalability, and ease of development:
+
+- **Vite**: Next Generation Frontend Tooling
+- **Vue**: JavaScript Framework
+- **Vue Router**: Expressive, configurable and convenient routing for Vue.js
+- **Pinia**: Persistent store for Vue.js
+- **Vue i18n**: Internationalization plugin for Vue.js
+- **Google Maps JavaScript API**: API for building dynamic, interactive, deeply customized maps, location, and geospatial experiences
+- **Primevue**: UI Suite for Vue.js
+- **Tailwind**: Utility-first CSS framework
+- **Axios**: Promise-based HTTP Client
+- **JwtDecode**: Browser library for decoding JWTs tokens
+- **EsLint**: Static code analysis tool
+- **Prettier**: An opinionated code formatter
+
 
 ### Linting & Formatting
 
-TODO:
+To maintain high standards of code quality, ms-frontend employs both ESLint and Prettier. ESLint helps identify and fix problems in JavaScript code, while Prettier ensures consistent formatting.
 
+#### Running ESLint
+To check code quality with ESLint, run the following command:
+```bash
+npm run lint
+```
 
+#### Running Prettier
+To format the code using Prettier, ensuring consistency across developers' environments, run:
+```bash
+npm run format
+```
+
+This configuration minimizes conflicts and discrepancies in pull requests, making the review process more efficient.
