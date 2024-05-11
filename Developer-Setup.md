@@ -2,9 +2,20 @@
 To set up the development environment, you will need Docker installed on your computer. Ensure your terminal is POSIX compatible, with options like Mintty or Cygwin being suitable.
 
 # 🚀 Starting Development - Frontend or Backend
-- **Environment Setup:** Begin by creating a custom `.env` file from the template:
+- **Set up your Google Cloud project:** If you already have a `Google API Key` and a `Google API Map Key` you can skip this step.
+    - [Create a Google Cloud project](https://developers.google.com/maps/documentation/javascript/cloud-setup)
+    - [Enable the Maps JavaScript API](https://console.cloud.google.com/apis/library/maps-backend.googleapis.com?utm_source=Docs_EnableAPIs&utm_content=Docs_maps-backend)
+    - [Enable the Places API](https://developers.google.com/maps/documentation/javascript/places#enable_apis)
+    - [Create a map ID](https://developers.google.com/maps/documentation/javascript/advanced-markers/start#create_a_map_id)
+- **Environment Setup:** 
+    - Begin by creating a custom `.env` file from the template:
   ```plaintext
   cp .env.example .env
+  ```
+    - Add your `Google API Key` and `Google API Map Key` to your newly created `.env` file:
+  ```plaintext
+  GOOGLE_API_KEY=<Google API Key>
+  GOOGLE_API_MAP_ID=<Google API Map Key>
   ```
 - **Initialization Script:** Execute `./init.sh` to:
   - **Provision Docker Infrastructure:** Uses Docker Compose in development mode.
