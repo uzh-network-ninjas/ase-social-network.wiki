@@ -101,4 +101,51 @@ When a new review is created a test, the rating and the corresponding place are 
 - **FastAPI**: For high performance and easy API creation.
 - **Boto3**: To handle form-data used for the image upload.
 
-## MS Frontend
+## MS Frontend 🪟
+### Overview
+The `ms-frontend` microservice manages providing the frontend in the form of an interactive web application to the user.
+
+### Mockups
+
+TODO: TEXT
+
+[Figma Mockups (ReadOnly)](https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Ffile%2FBJTv9iU2xZaV52sXoUd0nH%2FMain%3Ftype%3Ddesign%26mode%3Ddesign%26t%3DGjks0FtqggmtR5mw-1)
+
+#### Icons
+We used HeroIcons as a primary icon source. If a specific icon was not available from HeroIcons we used Material Design Icons. For the flags used in the language selection we used lipis svg country flag collection.
+
+- [HeroIcons](https://heroicons.com/)
+- [Material Design Icons](https://fonts.google.com/icons)
+- [Flag Icons](https://github.com/lipis/flag-icons)
+
+### Views
+
+TODO:
+
+### Components
+
+TODO:
+
+### Primevue
+
+#### Adding new presets
+
+### Technology Stack
+
+- Vue (Vite)
+- Vue Router
+- Pinia
+- Vue i18n
+- GoogleMaps Javascript API
+- Primevue
+- Tailwind
+- EsLint
+- Prettier
+- Axios
+- JwtDecode
+
+### Linting & Formatting
+
+TODO:
+
+
