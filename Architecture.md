@@ -33,4 +33,10 @@ These services are seamlessly integrated through Kong, our chosen API gateway, w
 - As an local AWS, we use LocalStack in E2E testing and in local development to be able to develop with the advantage of cloud applications without need to connect to AWS services in the development stage.
 - LocalStack was recommended as a suitable alternative for simulating cloud applications locally, although we encountered some challenges with integrating certain services, such as the Elastic Docker repository and API gateway, due to their complexity in pricing. At the end, we implemented S3 storage to facilitate faster local development without requiring an AWS account. This approach also allows us to provision individual instances for each developer at their machine, thus avoiding the use of cloud services in local development.
 
+## Open Ports and Routing Configuration
+- In our architecture, we have intentionally hardcoded ports and URLs in Kong and Docker Compose to maintain compatibility with the course administration and ensure portability. While these ports could be moved to environment (ENV) settings for greater flexibility, doing so would increase the operator's responsibility and risk of disrupting the application's functionality.
+- As a result, our current configuration strictly adheres to the defined ports. In scenarios where deployment extends to distributed environments (e.g., Kubernetes, multiple VMs), each deployment model may vary. Consequently, routing between applications will need appropriate adjustments.
+- Adjustments can be efficiently implemented through modifications to our API gateway.
+- The main application is hosted on port 8000, with other services being accessible in development and testing environments as required.
+
 Our approach leverages these tools to ensure a robust, scalable, and efficient microservices environment, enhancing both developer and operator experiences. This strategic choice of tools and architecture underpins our commitment to building a resilient and flexible system that adapates to evolving business needs and technological advancements.
