@@ -176,7 +176,7 @@ This component is designed specifically for authenticated users. It displays a t
 
 ### Primevue
 
-To enhance our application's UI, we use [primevue](https://primevue.org/) components together with a custom created tailwind preset. This means, that there exists only a preset for components used in our design. If you require any additional presets consult the primevue tailwind preset [documentation](https://tailwind.primevue.org/guides/building-ui-library/) and take a look at already existing presets in our project which can be found under `ms-frontent\src\presets.
+To enhance our application's UI, we use [primevue](https://primevue.org/) components together with a custom created tailwind preset. This means, that there exists only a preset for components used in our design. If you require any additional presets consult the primevue tailwind preset [documentation](https://tailwind.primevue.org/guides/building-ui-library/) and take a look at already existing presets in our project which can be found under `ms-frontent\src\presets`.
 
 ### Technology Stack
 
