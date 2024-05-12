@@ -20,14 +20,17 @@ These services are seamlessly integrated through Kong, our chosen API gateway, w
 ### Loki
 - **Purpose:** Facilitates logging across our decentralized architecture by capturing and aggregating logs from various microservices.
 - **Deployment Benefits:** Loki's lightweight design is ideal for cloud deployment, supporting efficient log management without complex configurations.
+- **Rationale for Selection:** As application based on microservices architecture have distributed logic, their debugging and logging is therefore much more complicated than in monolith application. We use Loki as a lightweight logs collector for decentralized services. Its compatibility with microservices, ease of use, possible scalability and compatibility with our desired dashboard interface were the critical decision points.
 
 ### Grafana
 - **Integration with Loki:** Provides a visual interface for monitoring logs and system health, seamlessly integrating with Loki.
 - **Dashboards:** Currently, our system includes two primary dashboards:
   - **Access Monitoring:** Tracks endpoint access patterns.
   - **Error Tracking:** Focuses on identifying and analyzing errors within the application.
+- **Rationale for Selection:** Grafana is one of the most used dashboarding interfaces, next to ELK stack. Since we decided to use Loki, it makes more sense to go with Grafana than with ELK stack. Grafana further enables easier integration of not ELK components, which makes our application less dependent on any vendors.
 
 ### LocalStack
 - As an local AWS, we use LocalStack in E2E testing and in local development to be able to develop with the advantage of cloud applications without need to connect to AWS services in the development stage.
+- LocalStack was recommended as a suitable alternative for simulating cloud applications locally, although we encountered some challenges with integrating certain services, such as the Elastic Docker repository and API gateway, due to their complexity in pricing. At the end, we implemented S3 storage to facilitate faster local development without requiring an AWS account. This approach also allows us to provision individual instances for each developer at their machine, thus avoiding the use of cloud services in local development.
 
 Our approach leverages these tools to ensure a robust, scalable, and efficient microservices environment, enhancing both developer and operator experiences. This strategic choice of tools and architecture underpins our commitment to building a resilient and flexible system that adapates to evolving business needs and technological advancements.
