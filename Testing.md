@@ -35,10 +35,10 @@
   ```
   ./run_tests.sh --e2e-tests
   ```
-- By employing e2e testing, we assess all components in our stack, thereby reducing the necessity for partial integration tests specifically targeting the repositories within our microservices. Furthermore, Pymongo undergoes thorough testing to ensure both functionality and security. Given these factors, we refrain from explicitly writing tests for the repositories.
 
 ## ℹ️ Important Information
 - The configuration for testable microservices is specified in `/support/testable_services.conf`, guiding the execution of tests.
+- By employing e2e testing, we assess all components in our stack, thereby reducing the necessity for partial integration tests specifically targeting the repositories within our microservices. Furthermore, Pymongo undergoes thorough testing to ensure both functionality and security. Given these factors, we refrain from explicitly writing tests for the repositories.
 
 # 🛠️ Developing Tests
 
