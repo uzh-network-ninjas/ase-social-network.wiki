@@ -121,24 +121,58 @@ For a consistent and visually appealing interface, we utilize a combination of i
 ### Views
 The application is structured into several key views, each designed to cater to different user interactions and functionalities. 
 
-TODO:
 - **LandingView:**
+This view serves as the initial point of contact for users, presenting key information and allowing to change the language between German and English
+
 - **SignUpView:**
+The SignUpView allows new users to create an account, entering essential information like username, email and password to get started on the platform.
+
 - **SignInView:**
+This view facilitates returning users to log into their accounts and access the features of the app.
+
 - **OnboardingView:**
+This view allows the user to select their dietary preferences for easier customisation.
+
 - **HomeView:**
+HomeView acts as the central hub for the application, displaying the feed of recently added reviews of the following users.
+
 - **ProfileView:**
+This view shows user's profile picture, review, followers and follows count as well as follow and share buttons. Moreover, one can see the reviews added by that user. If the profile view is of the user itself, there is an edit button to edit profile information.
+
 - **SearchUserView:**
+This view enables users to search for and connect with other users within the platform.
+
 - **MapView:**
+MapView integrates the Google Maps API to provide users with interactive map functionality, such as exploring the map and clicking on places to see details.
+
 - **SettingsView:**
-    - **AccountSettingsView:**
-    - **PreferenceSettingsView:**
-    - **ProfileSettingsView:**
+SettingsView serves as the gateway to all user-specific settings. It has three sections: "Profile", "Account" and "Preferences":
+
+- **ProfileSettingsView:**
+In this view the user can change their profile picture, username and language.
+
+- **AccountSettingsView:**
+In this view the user can change email and password.
+
+- **PreferenceSettingsView:**
+In this view the user can change their dietary restrictions and culinary preferences.
+    
 
 ### Components
-The web application is built using modular components that can be reused across different parts of the application. 
+The web application is built using modular components that can be reused across different parts of the application. The most important ones are:
 
-TODO:
+- **CreateReviewModal:**
+It is a pop-up window that allows the user to create their own review. One can rate the place in a five star scale, write review text and add a picture.
+
+- **PlaceReview:**
+This is a component that displays the review, including the rating, text and the picture. Based on where this component is used, one can select to display the username or the name of the place. Moreover, it has the like button to allow users to express their appreciation quickly.
+
+- **PlaceView:**
+This component presents comprehensive information about a location, featuring the place's name, type, price level, average ratings from both the user's followers and general Google Maps users, as well as its address, website, and phone number. Additionally, it offers the functionality to post a review and displays reviews posted by the user's followers.
+
+- **SignedInTopNav:**
+This component is designed specifically for authenticated users. It displays a top bar with the name of the app, which redirects you to the home page, the place search bar and the profile icon, which allows one to go to the profile and settings view or to sign out.
+
 
 ### Primevue
 
